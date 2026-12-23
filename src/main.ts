@@ -1,4 +1,4 @@
-let hamburger: Element | null = document.querySelector('.hamburger');
+const hamburger: Element | null = document.querySelector('.hamburger');
 
 if (!hamburger) {
     throw new Error("Non esiste l'elemento hamburger");
