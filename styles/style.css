@@ -1,1 +1,50 @@
-body{background: #000000;}
+body, html{ font-family: 'Roboto', Arial, Helvetica, sans-serif; line-height: 1; font-size: 16px; box-sizing: border-box;margin: 0;padding: 0;}*,*:before,*:after{ box-sizing: border-box; }h1,h2,h3,h4,h5,h6, p, ol, ul{margin: 0 0 1rem 0;padding: 0;}ol,ul{padding-left: 20px;line-height: 1.5;}img{height: auto;}h1{font-size: 4rem;} h2{font-size: 3rem;} h3{font-size: 2rem;} h4{font-size: 1rem;} h5{font-size: 0.8rem;} h6{font-size: 0.6rem;}a{text-decoration:none}
+
+body{
+    background: #1b1a1d;
+}
+
+/* hero */
+
+.logo{
+    width: 200px;
+    height: auto;
+}
+
+.hero{
+    display: flex;
+    padding: 5% 15%;
+}
+
+.hero__text{
+    width: 50%;
+}
+
+.menu{
+    padding: 10px;
+}
+
+.menu li{
+    display: block;
+}
+
+.menu a{
+    font-size: 30px;
+    color: #FFFFFF;
+}
+
+.button{
+    padding: 5px;
+    color: #FFFFFF;
+    display: inline-block;
+    font-weight: bold;
+}
+
+hr.solid{
+    border-top: 3px solid #bbb;
+}
+
+@media (max-width: 768px) {
+    .row_reverse{flex-direction: row-reverse;}
+    .column_reverse{flex-direction: column-reverse;}
+}
