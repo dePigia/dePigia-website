@@ -3,6 +3,7 @@
 /* games */
 
 .games__text{
+    font-size: 35px;
     padding-top: 50px;
     padding-left: 70px;
     padding-bottom: 20px;
@@ -41,7 +42,6 @@
 
 @media (max-width: 768px) {
     .games__text{
-        font-size: 40px;
         padding-top: 40px;
         padding-left: 0px;
     }

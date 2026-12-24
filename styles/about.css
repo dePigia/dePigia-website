@@ -13,9 +13,7 @@
     color: #FFFFFF;
 }
 
-.about__inline__text{
-    color: #FFFFFF;
-}
+.about__inline__text{color: #FFFFFF;}
 
 .about__inline__text.skill{
     margin-left: -20px;
@@ -26,16 +24,35 @@
     border: 3px solid #FFFFFF;
 }
 
-.skill__text{
+.category__text{
+    font-size: 35px;
     padding-top: 100px;
     padding-left: 70px;
     padding-bottom: 20px;
     color: #FFFFFF;
 }
 
+.things__page{
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    cursor: pointer;
+}
+
+.things__page h3{
+    text-align: left;
+    color: #FFFFFF;
+    font-size: 25px;
+}
+
+.things__image{
+    width: 75%;
+    height: auto;
+}
+
 @media (max-width: 768px) {
-    .skill__text{
-        padding-top: 50px;
+    .category__text{
+        padding-top: 40px;
         padding-left: 0px;
     }
 
