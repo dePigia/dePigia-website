@@ -168,3 +168,36 @@ hr.solid{
         margin: 2px 0;
     } 
 }
+
+/* transition */
+
+@view-transition{
+    navigation: auto;
+}
+
+::view-transition-old(root){
+    animation: fade-out 250ms ease forwards;
+}
+
+::view-transition-new(root){
+    animation: fade-in 250ms ease forwards;
+}
+
+@keyframes fade-out {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
