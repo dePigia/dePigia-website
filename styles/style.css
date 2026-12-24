@@ -85,13 +85,9 @@ body, html{
         flex-direction: column;
         height: auto;
         min-height: 100vh;
-        /* padding: 5%; */
     }
 
     .hero__menu{
-        /* width: 100%;
-        height: auto;
-        flex-shrink: 0; */
         position: relative;
         z-index: 100;
     }
