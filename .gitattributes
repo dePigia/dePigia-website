@@ -1,8 +1,5 @@
-
-# Normalizza le terminazioni di riga
 * text=auto
 
-# File di codice
 *.ts text eol=lf
 *.js text eol=lf
 *.html text eol=lf
@@ -10,18 +7,15 @@
 *.json text eol=lf
 *.md text eol=lf
 
-# File di configurazione
 *.yml text eol=lf
 *.yaml text eol=lf
 *.xml text eol=lf
 *.svg text eol=lf
 *.sh text eol=lf
 
-# File Windows
 *.bat text eol=crlf
 *.cmd text eol=crlf
 
-# File binari: non modificare
 *.png binary
 *.jpg binary
 *.jpeg binary
