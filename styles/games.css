@@ -1,9 +1,5 @@
 @import url(style.css);
 
-div{
-    transition-duration: 0.1s;
-}
-
 /* games */
 
 .games__text{
@@ -19,11 +15,20 @@ div{
     flex-direction: column;
     align-items: center;
     cursor: pointer;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: inherit;
+    color: inherit;
+    padding: 0;
+    transition: transform 0.1s ease;
+    user-select: none;
 }
 
 .game__page:hover{
     transform: scale(1.05);
-    border: 3px solid black;
+    /* border: 3px solid black; */
 }
 
 .game__page p{
@@ -45,11 +50,121 @@ div{
     text-align: center;
 }
 
+/* modal */
+
+.game__modal{
+    width: 100%;
+    max-width: 1700px;
+    max-height: 85vh;
+    background: #1b1a1d;
+
+    opacity: 0;
+    transform: translateY(15px) sclae 0.98;
+    transition: 
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        display 0.25s allow-discrete,
+        overlay 0.25s allow-discrete;
+}
+
+.game__modal .grid{
+    padding: 40px;
+}
+
+.game__modal::backdrop{
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+
+    transition: 
+        background 0.25s ease,
+        backdrop-filter 0.25s ease,
+        display 0.25s allow-discrete,
+        overlay 0.25s allow-discrete;
+}
+
+.modal__content{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.modal__content img{
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 8px;
+}
+
+.modal__content h2{
+    color: white;
+    text-align: left;
+}
+
+.modal__content p{
+    color: #bdbdbd;
+    text-align: left;
+}
+
+.game__jam{
+    color: #991F2B;
+    /* background: #991F2B;
+    padding: 12px 25px; */
+    border-radius: 5px;
+}
+
+.play__button{
+    display: inline-block;
+    color: white;
+    background: #991F2B;
+    padding: 12px 25px;
+    border-radius: 5px;
+    position: static;
+    margin-top: 20px;
+    margin-left: 640px;
+}
+
+/* modal animation */
+
+.game__modal[open]{
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+@starting-style{
+    .game__modal[open]{
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+}
+
+.game__modal[open]::backdrop{
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+@starting-style{
+    .game__modal[open]::backdrop{
+        background: rgba(0, 0, 0, 0);
+        backdrop-filter: blur(0px);
+    }
+}
+
 /* smartphone */
 
 @media (max-width: 768px) {
     .games__text{
         padding-top: 40px;
         padding-left: 0px;
+    }
+
+    .game__modal{
+        width: 92%;
+        padding: 30px 20px;
+    }
+
+    .play__button{
+        margin-left: 110px;
     }
 }

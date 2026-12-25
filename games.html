@@ -39,20 +39,40 @@
             <div class="hero__content">
                 <h2 class="games__text">SMALL PROJECTS</h2>
                 <div class="grid">
-                  <div class="col-50 game__page">
+                  <button class="col-50 game__page" data-game="steal-em-all">
                     <img src="images/games/steal_em_all_image.png" alt="Steal Em All" class="game__image">
                     <h3 class="game__name">Steal Em All</h3>
                     <p>Action Game</p>
                     <p>Steal all your neighbor's plants without getting caught</p>
-                  </div>
-                  <div class="col-50 game__page">
+                  </button>
+                  <button class="col-50 game__page" data-game="almost-normal-delivery">
                     <img src="images/games/almost_normal_delivery_image.png" alt="Almost Normal Delivery" class="game__image">
                     <h3 class="game__name">Almost Normal Delivery</h3>
                     <p>Racing Game</p>
                     <p>Deliver as many packages as possible before getting fired</p>
-                  </div>
+                  </button>
                 </div>
             </div>
         </div>
+        <dialog class="game__modal" id="gameModal">
+            <div class="modal__content">
+                <div class="grid">
+                <div class="col-50">
+                    <img id="modalImage" src="" alt="">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalGenre"></p>
+                    <p id="modalDate"></p>
+                    <p id="modalTeam"></p>
+                    <p id="modalRole"></p>
+                    <p id="modalTools"></p>
+                    <p id="modalGJText">Game Jam: <a href="" id="modalGJ" target="_blank" class="game__jam"></a></p>
+                </div>
+                <div class="col-50">
+                    <p id="modalDescription"></p>
+                    <a href="" id="modalLink" target="_blank" class="play__button">Play the game</a>
+                </div>
+                </div>
+            </div>
+        </dialog>
     </body>
 </html>
