@@ -76,6 +76,7 @@ body, html{
     font-size: 33px;
 }
 
+/* smartphone */
 
 @media (max-width: 768px) {
     .row_reverse{flex-direction: row-reverse;}
@@ -183,6 +184,8 @@ hr.solid{
     margin: 20px 0;
     border-top: 2px solid white;
 }
+
+/* smartphone */
 
 @media (max-width: 768px) {
     .col-10, .col-20, .col-33, .col-40, .col-50, .col-60, .col-77, .col-80, .col-90, .col-100{width: 100%;}

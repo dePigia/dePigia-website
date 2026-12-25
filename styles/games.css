@@ -1,5 +1,9 @@
 @import url(style.css);
 
+div{
+    transition-duration: 0.1s;
+}
+
 /* games */
 
 .games__text{
@@ -18,6 +22,7 @@
 }
 
 .game__page:hover{
+    transform: scale(1.05);
     border: 3px solid black;
 }
 
@@ -39,6 +44,8 @@
     color: #FFFFFF;
     text-align: center;
 }
+
+/* smartphone */
 
 @media (max-width: 768px) {
     .games__text{
