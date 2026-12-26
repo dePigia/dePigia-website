@@ -7,7 +7,8 @@ export default defineConfig({
             input: {
                 index: resolve(import.meta.dirname, 'index.html'),
                 about: resolve(import.meta.dirname, 'about/index.html'),
-                games: resolve(import.meta.dirname, 'games/index.html')
+                games: resolve(import.meta.dirname, 'games/index.html'),
+		whoiam: resolve(import.meta.dirname, 'whoiam/index.html')
             }
         }
     }
