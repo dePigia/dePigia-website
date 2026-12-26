@@ -76,6 +76,24 @@ body, html{
     font-size: 33px;
 }
 
+/* social items */
+
+.social__items{
+    position: static;
+    margin-top: 100%;
+    margin-left: 40px;
+}
+
+.social__items a:hover{
+    transform: scale(1.05px);
+}
+
+.social__image{
+    width: 50px;
+    height: auto;
+    margin-left: 10px;
+}
+
 /* smartphone */
 
 @media (max-width: 768px) {
