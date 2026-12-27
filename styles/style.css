@@ -55,9 +55,17 @@ body, html{
 
 .top{display: flex;}
 
+/* menu */
+
 .menu{padding: 10px;}
 
 .menu li{display: block;}
+
+.menu__panel{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
 
 .menu a{
     font-size: 28px;
@@ -79,16 +87,24 @@ body, html{
 /* social items */
 
 .social__items{
-    position: static;
-    margin-top: 100%;
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
     margin-left: 40px;
+    padding-bottom: 0px;
+}
+
+.social__items a{
+    display: inline-block;
+    transition: transform 0.2s ease;
 }
 
 .social__items a:hover{
-    transform: scale(1.05px);
+    transform: scale(1.15);
 }
 
 .social__image{
+    display: block;
     width: 50px;
     height: auto;
     margin-left: 10px;
@@ -119,15 +135,21 @@ body, html{
         z-index: 1;
     }
 
-    .menu{
+    .menu__panel{
         position: fixed;
-        padding: 0px;
-        background: white;
         top: 100px;
-        left: -100%;
         width: calc(100% - 50%);
-        border: 3px solid black;
+        left: -100%;
         transition: all 0.3s cubic-bezier(.215, .61, .355, 1);
+        display: flex;
+        background: white;
+        border: 3px solid black;
+        flex-direction: column;
+    }
+    
+    .menu{
+        flex-direction: column;
+        padding: 0px;
     }
 
     .menu a{
@@ -143,7 +165,26 @@ body, html{
         text-decoration-line: underline;
     }
 
-    .open .menu{left: 0px}
+    .open .menu__panel{left: 0px}
+
+    .social__items{
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: auto;
+        margin-left: 0;
+        padding: 15px 0;
+        gap: 8px;
+        margin-right: 5px;
+    }
+
+    .social__image{
+        width: 40px;
+        height: auto;
+        margin-left: 0;
+    }
 
     .hamburger{
         display: block;
@@ -211,6 +252,7 @@ hr.solid{
     hr.solid{
         border-top: 2px solid black;
         margin: 2px 0;
+        margin-right: 40px;
     } 
 }
 
