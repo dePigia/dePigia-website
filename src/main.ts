@@ -196,6 +196,28 @@ async function loadGithubInfo(owner: string, repo: string) {
 
 const githubInfo = document.querySelector("#github-info");
 
+
+function updateStat(panel: HTMLElement, stat: string, value: string | number): void {
+    const container = panel.querySelector<HTMLElement>(
+        `[data-stat-container="${stat}"]`
+    );
+
+    const element = panel.querySelector<HTMLElement>(
+        `[data-stat="${stat}"]`
+    );
+
+    if (!element) {
+        return;
+    }
+
+    element.textContent = String(value);
+    
+    if (container) {
+        container.style.display = Number(value) === 0 ? "none" : "";
+    }
+}
+
+
 async function updateGithubInfo() {
     const softwarePanels = document.querySelectorAll<HTMLElement>(
         ".software__panel[data-owner][data-repo]"
@@ -211,11 +233,11 @@ async function updateGithubInfo() {
             continue;
         }
 
-        panel.querySelector("#github-stars")!.textContent = String(data.stars);
-        panel.querySelector("#github-forks")!.textContent = String(data.forks);
-        panel.querySelector("#github-version")!.textContent = data.version;
-        panel.querySelector("#github-license")!.textContent = data.license;
-        panel.querySelector("#github-code")!.textContent = data.language;
+        updateStat(panel, "stars", data.stars);
+        updateStat(panel, "forks", data.forks);
+        updateStat(panel, "version", data.version);
+        updateStat(panel, "license", data.license);
+        updateStat(panel, "language", data.language);
     }
 }
 
