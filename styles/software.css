@@ -38,9 +38,9 @@
     display: flex;
     gap: 10px;
     margin-top: 25%;
-    margin-left: 0px;
     padding-bottom: 0px;
     color: white;
+    align-items: center;
 }
 
 .github__info > span{
@@ -52,4 +52,44 @@
 .icon{
     width: 16px;
     height: auto;
+}
+
+.github__button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    margin-left: auto;
+    margin-right: 10px;
+    color: white;
+    background: black;
+    border: 1px solid black;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.github__button:hover{
+    background: transparent;
+    border-color: white;
+    transform: translateY();
+}
+
+.github__logo__image{
+    width: 22px;
+    height: auto;
+    object-fit: contain;
+}
+
+.github__button__arrow{
+    width: 16px;
+    height: auto;
+    transition: transform 0.25s ease;
+}
+
+.github__button:hover .github__button__arrow{
+    transform: translate(3px, -3px);
 }

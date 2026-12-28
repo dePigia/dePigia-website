@@ -1,4 +1,4 @@
-import {createIcons, Star, GitFork, Tag, Code, Scale, Eye} from 'lucide';
+import {createIcons, Star, GitFork, Tag, Code, Scale, Eye, ArrowUpRight} from 'lucide';
 
 interface Game {
     title: string;
@@ -143,7 +143,8 @@ createIcons({
         Tag,
         Code,
         Scale,
-        Eye
+        Eye,
+        ArrowUpRight
     }
 });
 
@@ -194,8 +195,6 @@ async function loadGithubInfo(owner: string, repo: string) {
     }
 }
 
-const githubInfo = document.querySelector("#github-info");
-
 
 function updateStat(panel: HTMLElement, stat: string, value: string | number): void {
     const container = panel.querySelector<HTMLElement>(
@@ -213,7 +212,9 @@ function updateStat(panel: HTMLElement, stat: string, value: string | number): v
     element.textContent = String(value);
     
     if (container) {
-        container.style.display = Number(value) === 0 ? "none" : "";
+        const shouldHide: boolean = value === 0 || value === "No release" || value === "Unknown"; 
+        
+        container.style.display = shouldHide ? "none" : "";
     }
 }
 
@@ -238,6 +239,14 @@ async function updateGithubInfo() {
         updateStat(panel, "version", data.version);
         updateStat(panel, "license", data.license);
         updateStat(panel, "language", data.language);
+        
+        const githubLink = panel.querySelector<HTMLAnchorElement>(
+            `[data-stat="url"]`
+        );
+
+        if (githubLink) {
+            githubLink.href = String(data.url);
+        }
     }
 }
 
