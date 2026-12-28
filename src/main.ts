@@ -1,3 +1,5 @@
+import {createIcons, Star, GitFork, Tag, Code, Scale, Eye} from 'lucide';
+
 interface Game {
     title: string;
     genre: string;
@@ -11,6 +13,22 @@ interface Game {
     gamejam?: string;
     gamejamname?: string;
 }
+
+// Github repository informations
+interface GithubRepo {
+    stargazers_count: number;
+    forks_count: number;
+    language: string | null;
+    license: {
+        name: string;
+    } | null;
+    html_url: string
+}
+
+interface GithubRelease {
+    tag_name: string;
+}
+
 
 // Hamburger menu
 const hamburger: Element | null = document.querySelector('.hamburger');
@@ -59,14 +77,17 @@ const modal_link = document.querySelector<HTMLAnchorElement>('#modalLink')
 const modal_gj = document.querySelector<HTMLAnchorElement>('#modalGJ')
 const modal_gj_text = document.querySelector<HTMLParagraphElement>('#modalGJText')
 
+
 // Hamburger logic
 if (!hamburger) {
     throw new Error("Non esiste l'elemento hamburger");
 }
 
+
 hamburger.addEventListener("click", function() {
     document.body.classList.toggle('open');
 });
+
 
 // Open modal
 document.querySelectorAll<HTMLButtonElement>('.game__page').forEach(button => {
@@ -105,9 +126,98 @@ document.querySelectorAll<HTMLButtonElement>('.game__page').forEach(button => {
     });
 });
 
+
 // Close modal
 modal?.addEventListener('click', (event) => {
     if (event.target == modal) {
         modal.close();
     }
 })
+
+
+// Get github repo info
+createIcons({
+    icons: {
+        Star,
+        GitFork,
+        Tag,
+        Code,
+        Scale,
+        Eye
+    }
+});
+
+
+async function loadGithubInfo(owner: string, repo: string) {
+    try {
+        const respose: Response = await fetch(
+            `https://api.github.com/repos/${owner}/${repo}`
+        );
+
+        if (!respose.ok) {
+            const errorData = await respose.json();
+
+            console.error("GitHub API Error:", {
+                status: respose.status,
+                message: errorData.message,
+                remaining: respose.headers.get("x-ratelimit-remaining"),
+                reset: respose.headers.get("x-ratelimit-reset")
+            });
+
+            throw new Error(errorData.message);
+        }
+
+        const repoData: GithubRepo = await respose.json();
+        
+        const releaseResponse: Response = await fetch(
+            `https://api.github.com/repos/${owner}/${repo}/releases/latest`
+        );
+
+        let version: string = "No release";
+        if (releaseResponse.ok) {
+            const release: GithubRelease = await releaseResponse.json();
+            version = release.tag_name;
+        }
+
+        return {
+            stars: repoData.stargazers_count ?? 0,
+            forks: repoData.forks_count ?? 0,
+            language: repoData.language ?? "Unknown",
+            license: repoData.license?.name ?? "Unknown",
+            url: repoData.html_url,
+            version
+        };
+    }
+    catch (error) {
+        console.error(error);
+        return;
+    }
+}
+
+const githubInfo = document.querySelector("#github-info");
+
+async function updateGithubInfo() {
+    const softwarePanels = document.querySelectorAll<HTMLElement>(
+        ".software__panel[data-owner][data-repo]"
+    );
+
+    for (const panel of softwarePanels){
+        const owner: string = panel.dataset.owner!;
+        const repo: string = panel.dataset.repo!;
+        
+        const data = await loadGithubInfo(owner, repo);
+        
+        if (!data) {
+            continue;
+        }
+
+        panel.querySelector("#github-stars")!.textContent = String(data.stars);
+        panel.querySelector("#github-forks")!.textContent = String(data.forks);
+        panel.querySelector("#github-version")!.textContent = data.version;
+        panel.querySelector("#github-license")!.textContent = data.license;
+        panel.querySelector("#github-code")!.textContent = data.language;
+    }
+}
+
+
+updateGithubInfo();
