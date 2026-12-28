@@ -117,12 +117,30 @@
 .play__button{
     display: inline-block;
     color: white;
-    background: #991F2B;
-    padding: 12px 25px;
-    border-radius: 5px;
+    background: black;
+    border: 1px solid black;
+    padding: 12px 20px;
+    border-radius: 6px;
     position: static;
     margin-top: 20px;
-    margin-left: 640px;
+    margin-left: 600px;
+    transition: all 0.25s ease;
+}
+
+.play__button:hover{
+    background: transparent;
+    border-color: white;
+    transform: translateY();
+}
+
+.game__arrow{
+    width: 16px;
+    height: auto;
+    transition: transform 0.25s ease;
+}
+
+.play__button:hover .game__arrow{
+    transform: translate(3px, -3px);
 }
 
 /* modal animation */
