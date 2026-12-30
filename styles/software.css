@@ -93,3 +93,78 @@
 .github__button:hover .github__button__arrow{
     transform: translate(3px, -3px);
 }
+
+@media (max-width: 768px) {
+    .software__panel{
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 20px 20px 35px;
+    }
+
+    .software__image{
+        width: min(75%, 280px);
+        height: auto;
+        margin: 0;
+    }
+
+    .godotscope__image{
+        width: min(65%, 230px);
+        height: auto;
+        margin: 0;
+    }
+
+    .description__panel{
+        display: block;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .software__name{
+        font-size: 28px;
+        text-align: left;
+    }
+
+    .software__description{
+        font-size: 15px;
+        line-height: 1.6;
+        margin-top: 15px;
+        text-align: left;
+    }
+
+    .github__info{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 15px 20px;
+        margin-top: 25px;
+        width: 100%;
+    }
+
+    .github__info > span{
+        font-size: 14px;
+        gap: 5px;
+    }
+
+    .icon{
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+    }
+
+    .github__button{
+        width: 100%;
+        margin: 10px 0 0;
+        padding: 14px 20px;
+        justify-content: center;
+        font-size: 15px;
+    }
+
+    .github__logo__image{
+        width: 22px;
+        height: 22px;
+    }
+
+    
+}
