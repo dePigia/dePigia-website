@@ -2,7 +2,7 @@ import {createIcons, Star, GitFork, Tag, Code, Scale, Eye, ArrowUpRight} from 'l
 import type { GithubRepo, GithubRelease, GithubInfo } from '../types';
 
 
-async function loadGithubInfo(owner: string, repo: string) {
+async function loadGithubInfo(owner: string, repo: string): Promise<GithubInfo | undefined> {
     try {
         const respose: Response = await fetch(
             `https://api.github.com/repos/${owner}/${repo}`
