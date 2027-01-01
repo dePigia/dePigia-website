@@ -2,20 +2,20 @@
 
 /* about */
 
-.hero__content .profile-image{
+.hero__content .profile-image {
     flex-wrap: wrap;
     width: 250px;
     height: auto;
 }
 
-.about__text{
+.about__text {
     padding-top: 50px;
     color: #FFFFFF;
 }
 
-.about__inline__text{color: #FFFFFF;}
+.about__inline__text { color: #FFFFFF; }
 
-.about__inline__text.skill{
+.about__inline__text.skill {
     margin-left: -20px;
     padding-top: 20px;
     padding-left: 20px;
@@ -24,7 +24,7 @@
     border: 3px solid #FFFFFF;
 }
 
-.category__text{
+.category__text {
     font-size: 35px;
     padding-top: 100px;
     padding-left: 70px;
@@ -34,26 +34,26 @@
 
 /* things page */
 
-.things__link{
+.things__link {
     display: block;
     text-decoration: none;
     color: inherit;
 }
 
-.things__page{
+.things__page {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     cursor: pointer;
 }
 
-.things__page h3{
+.things__page h3 {
     text-align: left;
     color: #FFFFFF;
     font-size: 25px;
 }
 
-.things__image{
+.things__image {
     width: 75%;
     height: auto;
 }
@@ -61,10 +61,10 @@
 /* smartphone */
 
 @media (max-width: 768px) {
-    .category__text{
+    .category__text {
         padding-top: 40px;
         padding-left: 0px;
     }
 
-    .about__inline__text.skill{width: auto;}
+    .about__inline__text.skill { width: auto; }
 }

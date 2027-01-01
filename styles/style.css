@@ -1,4 +1,4 @@
-body, html{
+body, html {
     font-family: 'Roboto', Arial, Helvetica, sans-serif; 
     line-height: 1; 
     font-size: 16px; 
@@ -9,31 +9,31 @@ body, html{
     overflow-x: hidden;
     overflow-y: auto;
     background: #1b1a1d;
-}*,*:before,*:after{ 
+}*,*:before,*:after { 
     box-sizing: border-box; 
-}h1,h2,h3,h4,h5,h6, p, ol, ul{
+}h1,h2,h3,h4,h5,h6, p, ol, ul {
     margin: 0 0 1rem 0;
     padding: 0;
-}ol,ul{
+}ol,ul {
     padding-left: 20px;
     line-height: 1.5;
-}img{height: auto;}h1{font-size: 4rem;} h2{font-size: 3rem;} h3{font-size: 2rem;} h4{font-size: 1rem;} h5{font-size: 0.8rem;} h6{font-size: 0.6rem;}a{text-decoration:none}
+}img{ height: auto; } h1{ font-size: 4rem; } h2{ font-size: 3rem; } h3{ font-size: 2rem; } h4{ font-size: 1rem; } h5{ font-size: 0.8rem; } h6{ font-size: 0.6rem; } a{ text-decoration:none }
 
 /* hero */
 
-.logo{
+.logo {
     width: 200px;
     height: auto;
 }
 
-.hero{
+.hero {
     display: flex;
     height: 100vh;
     width: 100%;
     padding: 5% 15%;
 }
 
-.hero__menu{
+.hero__menu {
     width: 331px;
     height: 100%;
     flex-shrink: 0;
@@ -42,7 +42,7 @@ body, html{
     view-transition-name: sidebar;
 }
 
-.hero__content{
+.hero__content {
     flex: 1;
     height: 100%;
     min-width: 0;
@@ -51,42 +51,42 @@ body, html{
     view-transition-name: main-content;
 }
 
-.hamburger{display: none;}
+.hamburger { display: none; }
 
-.top{display: flex;}
+.top { display: flex; }
 
 /* menu */
 
-.menu{padding: 10px;}
+.menu { padding: 10px; }
 
-.menu li{display: block;}
+.menu li { display: block; }
 
-.menu__panel{
+.menu__panel {
     flex: 1;
     display: flex;
     flex-direction: column;
 }
 
-.menu a{
+.menu a {
     font-size: 28px;
     color: #8c8b8b;
     cursor: pointer;
 }
 
-.menu__button{
+.menu__button {
     padding: 5px;
     display: inline-block;
     font-weight: bold;
 }
 
-.menu__button.active a{
+.menu__button.active a {
     color: #FFFFFF;
     font-size: 33px;
 }
 
 /* social items */
 
-.social__items{
+.social__items {
     display: flex;
     gap: 10px;
     margin-top: auto;
@@ -94,16 +94,16 @@ body, html{
     padding-bottom: 0px;
 }
 
-.social__items a{
+.social__items a {
     display: inline-block;
     transition: transform 0.2s ease;
 }
 
-.social__items a:hover{
+.social__items a:hover {
     transform: scale(1.15);
 }
 
-.social__image{
+.social__image {
     display: block;
     width: 50px;
     height: auto;
@@ -113,21 +113,21 @@ body, html{
 /* smartphone */
 
 @media (max-width: 768px) {
-    .row_reverse{flex-direction: row-reverse;}
-    .col_reverse{flex-direction: column-reverse;}
+    .row_reverse { flex-direction: row-reverse; }
+    .col_reverse { flex-direction: column-reverse; }
 
-    .hero{
+    .hero {
         flex-direction: column;
         height: auto;
         min-height: 100vh;
     }
 
-    .hero__menu{
+    .hero__menu {
         position: relative;
         z-index: 100;
     }
 
-    .hero__content{
+    .hero__content {
         width: 100%;
         height: auto;
         flex: 1;
@@ -135,7 +135,7 @@ body, html{
         z-index: 1;
     }
 
-    .menu__panel{
+    .menu__panel {
         position: fixed;
         top: 100px;
         width: calc(100% - 50%);
@@ -147,27 +147,27 @@ body, html{
         flex-direction: column;
     }
     
-    .menu{
+    .menu {
         flex-direction: column;
         padding: 0px;
     }
 
-    .menu a{
+    .menu a {
         font-size: 15px;
         color: black;
     }
 
-    .menu__button{padding: 1px;}
+    .menu__button { padding: 1px; }
 
-    .menu__button.active a{
+    .menu__button.active a {
         color: black;
         font-size: 17px;
         text-decoration-line: underline;
     }
 
-    .open .menu__panel{left: 0px}
+    .open .menu__panel { left: 0px }
 
-    .social__items{
+    .social__items {
         display: flex;
         flex-direction: row;
         justify-content: flex-end;
@@ -180,13 +180,13 @@ body, html{
         margin-right: 5px;
     }
 
-    .social__image{
+    .social__image {
         width: 40px;
         height: auto;
         margin-left: 0;
     }
 
-    .hamburger{
+    .hamburger {
         display: block;
         z-index: 101;
         height: 25px; 
@@ -196,7 +196,7 @@ body, html{
         position: absolute;
     }
 
-    .hamburger span{
+    .hamburger span {
         display: block;
         position: absolute;
         top: 8px;
@@ -205,41 +205,41 @@ body, html{
         background-color: #FFFFFF;
     }
 
-    .hamburger span:nth-child(1){margin-top: -8px;}
-    .hamburger span:nth-child(2){margin-top: 8px;}
-    .hamburger span:nth-child(2){margin-top: 8px;}
+    .hamburger span:nth-child(1) { margin-top: -8px; }
+    .hamburger span:nth-child(2) { margin-top: 8px; }
+    .hamburger span:nth-child(2) { margin-top: 8px; }
 }
 
 
 /* utilities */
 
-.grid{
+.grid {
     display: flex;
     padding: 0 10%;
     flex-wrap: wrap;
 }
 
-.col-10{width: 10%;}
+.col-10 { width: 10%; }
 
-.col-20{width: 20%;}
+.col-20 { width: 20%; }
 
-.col-33{width: 33.33%;}
+.col-33 { width: 33.33%; }
 
-.col-40{width: 40%;}
+.col-40 { width: 40%; }
 
-.col-50{width: 50%;}
+.col-50 { width: 50%; }
 
-.col-60{width: 60%;}
+.col-60 { width: 60%; }
 
-.col-77{width: 77.77%;}
+.col-77 { width: 77.77%; }
 
-.col-80{width: 80%;}
+.col-80 { width: 80%; }
 
-.col-90{width: 90%;}
+.col-90 { width: 90%; }
 
-.col-100{width: 100%;}
+.col-100 { width: 100%; }
 
-hr.solid{
+hr.solid {
     margin: 20px 0;
     border-top: 2px solid white;
 }
@@ -249,7 +249,7 @@ hr.solid{
 @media (max-width: 768px) {
     .col-10, .col-20, .col-33, .col-40, .col-50, .col-60, .col-77, .col-80, .col-90, .col-100{width: 100%;}
 
-    hr.solid{
+    hr.solid {
         border-top: 2px solid black;
         margin: 2px 0;
         margin-right: 40px;
@@ -258,15 +258,15 @@ hr.solid{
 
 /* transition */
 
-@view-transition{
+@view-transition {
     navigation: auto;
 }
 
-::view-transition-old(root){
+::view-transition-old(root) {
     animation: fade-out 250ms ease forwards;
 }
 
-::view-transition-new(root){
+::view-transition-new(root) {
     animation: fade-in 250ms ease forwards;
 }
 

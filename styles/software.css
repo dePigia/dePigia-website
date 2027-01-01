@@ -1,17 +1,17 @@
 @import url(style.css);
 
-.software__panel{
+.software__panel {
     display: flex;
 }
 
-.software__image{
+.software__image {
     flex-wrap: wrap;
     width: 400px;
     height: auto;
     margin-left: -70px;
 }
 
-.godotscope__image{
+.godotscope__image {
     flex-wrap: wrap;
     width: 300px;
     height: auto;
@@ -19,21 +19,21 @@
     margin-right: 30px;
 }
 
-.software__name{
+.software__name {
     color: white;
 }
 
-.software__description{
+.software__description {
     color: white;
     margin-top: 30px;
 }
 
-.description__panel{
+.description__panel {
     margin-top: 50px;
     display: inline-block;
 }
 
-.github__info{
+.github__info {
     flex-wrap: wrap;
     display: flex;
     gap: 10px;
@@ -43,18 +43,18 @@
     align-items: center;
 }
 
-.github__info > span{
+.github__info > span {
     display: flex;
     align-items: center;
     gap: 2px;
 }
 
-.icon{
+.icon {
     width: 16px;
     height: auto;
 }
 
-.github__button{
+.github__button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -72,25 +72,25 @@
     transition: all 0.25s ease;
 }
 
-.github__button:hover{
+.github__button:hover {
     background: transparent;
     border-color: white;
     transform: translateY();
 }
 
-.github__logo__image{
+.github__logo__image {
     width: 22px;
     height: auto;
     object-fit: contain;
 }
 
-.github__button__arrow{
+.github__button__arrow {
     width: 16px;
     height: auto;
     transition: transform 0.25s ease;
 }
 
-.github__button:hover .github__button__arrow{
+.github__button:hover .github__button__arrow {
     transform: translate(3px, -3px);
 }
 
@@ -164,7 +164,5 @@
     .github__logo__image{
         width: 22px;
         height: 22px;
-    }
-
-    
+    }   
 }
